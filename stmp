@@ -1,0 +1,26 @@
+import smtplib
+from email.mime.text import MIMEText
+
+# Your internal SMTP settings
+SMTP_SERVER = "172.31.254.23"
+SMTP_PORT = 25
+SMTP_USER = "Preprod-netmiko@ecpsmtp.tcsecp.com"  # Appears in the 'From' field
+TO_EMAIL = "j.r9@tcs.com"  # Recipient
+
+print("Starting SMTP test...")
+
+try:
+    # Compose the email
+    msg = MIMEText("Test email from internal SMTP server.")
+    msg["Subject"] = "📡 Internal SMTP Test"
+    msg["From"] = SMTP_USER
+    msg["To"] = TO_EMAIL
+
+    # Connect without encryption/login (common on port 25 internal SMTP)
+    with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
+        server.send_message(msg)
+
+    print("✅ Test email sent successfully!")
+
+except Exception as e:
+    print("❌ Error occurred:", str(e))
